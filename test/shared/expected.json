@@ -1,0 +1,83 @@
+{
+  "found.wasm": {
+    "status": "found",
+    "contact": "mailto:security@example.org",
+    "policy": "https://example.org/security",
+    "expires": "2027-12-31"
+  },
+  "found-link.wasm": {
+    "status": "found",
+    "contact": "https://example.org/security"
+  },
+  "found-two-sections.wasm": {
+    "status": "found",
+    "contact": "mailto:security@example.org"
+  },
+  "found-last-day.wasm": {
+    "status": "found",
+    "contact": "mailto:security@example.org",
+    "expires": "2026-12-24"
+  },
+  "missing.wasm": {
+    "status": "missing"
+  },
+  "missing-no-notes.wasm": {
+    "status": "missing"
+  },
+  "expired.wasm": {
+    "status": "expired",
+    "contact": "mailto:security@example.org",
+    "expires": "2026-12-23"
+  },
+  "invalid-not-wasm.wasm": {
+    "status": "invalid"
+  },
+  "invalid-empty-file.wasm": {
+    "status": "invalid"
+  },
+  "invalid-cut-short.wasm": {
+    "status": "invalid"
+  },
+  "invalid-huge-length.wasm": {
+    "status": "invalid"
+  },
+  "invalid-javascript-link.wasm": {
+    "status": "invalid"
+  },
+  "invalid-http-link.wasm": {
+    "status": "invalid"
+  },
+  "invalid-link-with-user.wasm": {
+    "status": "invalid"
+  },
+  "invalid-mail-with-header.wasm": {
+    "status": "invalid"
+  },
+  "invalid-mail-without-domain.wasm": {
+    "status": "invalid"
+  },
+  "invalid-space.wasm": {
+    "status": "invalid"
+  },
+  "invalid-hidden-character.wasm": {
+    "status": "invalid"
+  },
+  "invalid-bad-bytes.wasm": {
+    "status": "invalid"
+  },
+  "invalid-too-long.wasm": {
+    "status": "invalid"
+  },
+  "invalid-two-contacts.wasm": {
+    "status": "invalid"
+  },
+  "invalid-bad-date.wasm": {
+    "status": "invalid"
+  },
+  "invalid-bad-policy.wasm": {
+    "status": "invalid"
+  },
+  "invalid-policy-without-contact.wasm": {
+    "status": "invalid"
+  }
+}

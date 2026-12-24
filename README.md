@@ -2,34 +2,49 @@
 
 **Lets a JavaScript or TypeScript app show who to contact about a Stellar contract.**
 
-![Status](https://img.shields.io/badge/status-planned-lightgrey.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-> **Status:** planned. There is no code or data here yet. Work starts when the draft format is agreed and the first Rust reader works. The main project is [contractcontact/contractcontact](https://github.com/contractcontact/contractcontact).
+> **Status:** the reader works and gives the same answer as the Rust reader on all 24 shared test files. It is not on npm yet, because the format is still a draft. The main project is [contractcontact/contractcontact](https://github.com/contractcontact/contractcontact).
 
 ## Why this exists
 
 [contractcontact](https://github.com/contractcontact/contractcontact) proposes a shared way for a contract to carry a security contact. Most wallets and explorers are written in JavaScript or TypeScript. If reading the contact takes one line, they are more likely to show it.
 
-## What we are building
+## Try it
 
-A small library that takes a contract file and returns the contact, or says clearly why there is none. This sketch is not final and does not work yet:
+You need [Node.js](https://nodejs.org) 22.18 or newer.
+
+```bash
+git clone https://github.com/contractcontact/contractcontact-js
+cd contractcontact-js
+npm ci
+npm run sample
+```
+
+```text
+Report security problems to mailto:security@example.org
+```
+
+## Use it in code
 
 ```ts
 import { readContact } from "contractcontact-js";
 
-const result = readContact(wasmBytes);
+const reading = readContact(wasmBytes); // a Uint8Array
 
-if (result.status === "found") {
-  console.log(result.contact); // "mailto:security@example.org"
+if (reading.status === "found") {
+  showText(reading.contact); // "mailto:security@example.org"
 }
 ```
 
+`readContact` never throws for a bad file. TypeScript knows which fields each status has, so you cannot use a contact that is not there. When you show a contact, show it as text and let the user decide to open it.
+
 | Status | Meaning |
 |---|---|
-| found | A valid contact is present |
+| found | A valid contact is present, with a policy link and a last day if the author gave them |
 | missing | The contract has no contact |
 | expired | A contact is present, but its date has passed |
-| invalid | A contact is present, but badly written |
+| invalid | The contact is badly written or the file is damaged. `problem` says why |
 
 ## How it fits together
 
@@ -49,33 +64,34 @@ flowchart LR
 - **Shared test files.** The Rust reader and this one must give the same answer for the same file, so both use the examples from the main repository.
 - **Notes are untrusted text.** Anybody can put anything in a contract. The library accepts only expected kinds of link, so that an app cannot be tricked into opening a harmful one.
 
-## First version
+## What works and what does not
 
-It is finished when all of these are true:
+| Works | Not yet |
+|---|---|
+| All four results | Fetching a contract from the network. The app does that |
+| The same answers as the Rust reader on 24 files | A package on npm |
+| Damaged files: every single byte of a good file was changed, and nothing crashed | An automatic test in a real browser |
+| Refusing `javascript:` links, links with a user name, and hidden characters | An example inside a wallet or explorer |
 
-- [ ] It handles all four results.
-- [ ] It agrees with the Rust reader on every shared test file.
-- [ ] It survives damaged and very large files without crashing.
-- [ ] It refuses links such as `javascript:`.
-- [ ] It works in a browser and in Node.js.
-
-Planned layout:
+## Project structure
 
 ```text
-src/index.ts      public function
-src/section.ts    find the notes in a contract file
-src/validate.ts   check against the draft
-test/             shared example files
+src/index.ts      the public function and its types
+src/wasm.ts       finds and decodes the notes in a contract file
+src/validate.ts   checks links, addresses and dates
+src/error.ts      the error for a bad contract
+examples/read.ts  a small command line example
+test/shared/      copied from the main repository; GitHub checks that both are equal
 ```
 
-Planned language: TypeScript.
+There are no runtime dependencies. TypeScript and the Node.js types are used only for development.
 
 ## Roadmap
 
 | Stage | Work |
 |---|---|
-| 1 | Read a contact from a saved file |
-| 2 | Match the Rust reader on all shared files |
+| 1 (done) | Read a contact from a saved file |
+| 2 (done) | Match the Rust reader on all shared files |
 | 3 | Publish to npm once the draft is stable |
 | 4 | Example for a wallet or explorer |
 

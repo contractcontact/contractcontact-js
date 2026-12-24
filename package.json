@@ -1,0 +1,23 @@
+{
+  "name": "contractcontact-js",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reads the security contact that a Stellar contract carries",
+  "license": "Apache-2.0",
+  "repository": "github:contractcontact/contractcontact-js",
+  "type": "module",
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test",
+    "build": "tsc -p tsconfig.build.json",
+    "sample": "node examples/read.ts test/shared/found.wasm"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}

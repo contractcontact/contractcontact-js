@@ -4,7 +4,16 @@ Thank you for helping. You should be able to go from this page to a useful first
 
 ## Set up
 
-There is nothing to run yet. Work here starts when the draft format is agreed and the first Rust reader works. To help sooner, look at [contractcontact/contractcontact](https://github.com/contractcontact/contractcontact).
+You need Node.js 22.18 or newer.
+
+```bash
+npm ci
+npm run check   # types
+npm test        # tests
+npm run build   # what users will get
+```
+
+Do not edit `test/shared/`. Those files belong to the [main repository](https://github.com/contractcontact/contractcontact), where `testdata/make.py` writes them. Change them there first, then copy them.
 
 ## Pick an issue
 
