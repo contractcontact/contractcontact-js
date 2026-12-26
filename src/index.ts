@@ -10,6 +10,8 @@ import { ContractError } from "./error.ts";
 import { checkContact, checkHttps, isDate } from "./validate.ts";
 import { metaEntries, metaSection } from "./wasm.ts";
 
+export { describe } from "./describe.ts";
+
 export type Reading =
   /** A valid contact is present. */
   | { status: "found"; contact: string; policy?: string; expires?: string }

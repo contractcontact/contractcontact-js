@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { readContact } from "../src/index.ts";
+import { describe as describeReading, readContact, type Reading } from "../src/index.ts";
 import { checkContact, checkHttps, isDate } from "../src/validate.ts";
 
 const dir = new URL("./shared/", import.meta.url);
@@ -58,4 +58,24 @@ test("links and addresses", () => {
 test("dates", () => {
   for (const good of ["2028-02-29", "2026-12-31"]) assert.ok(isDate(good), good);
   for (const bad of ["2027-02-29", "2026-13-01", "2026-04-31", "2026-1-1", ""]) assert.ok(!isDate(bad), bad);
+});
+
+test("describe returns one plain sentence for every status", () => {
+  const readings: Reading[] = [
+    { status: "found", contact: "mailto:sec@example.org" },
+    { status: "expired", contact: "mailto:sec@example.org", expires: "2025-01-01" },
+    { status: "missing" },
+    { status: "invalid", problem: "not a wasm file" },
+  ];
+  for (const reading of readings) {
+    const sentence = describeReading(reading);
+    assert.ok(sentence.endsWith("."), sentence);
+    assert.doesNotMatch(sentence, /\b(safe|verified|trusted)\b/i);
+  }
+  const found = describeReading(readings[0]!);
+  assert.match(found, /\bauthor\b/i);
+  assert.match(found, /\bwrote\b/i);
+  assert.ok(found.includes("mailto:sec@example.org"));
+  assert.ok(describeReading(readings[1]!).includes("2025-01-01"));
+  assert.ok(describeReading(readings[3]!).includes("not a wasm file"));
 });
