@@ -2,7 +2,7 @@
 
 **Lets a JavaScript or TypeScript app show who to contact about a Stellar contract.**
 
-![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/contractcontact/contractcontact-js/actions/workflows/ci.yml/badge.svg)](https://github.com/contractcontact/contractcontact-js/actions/workflows/ci.yml) [![Malware check](https://github.com/contractcontact/contractcontact-js/actions/workflows/malware.yml/badge.svg)](https://github.com/contractcontact/contractcontact-js/actions/workflows/malware.yml) ![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 > **Status:** the reader works and gives the same answer as the Rust reader on all 24 shared test files. It is not on npm yet, because the format is still a draft. The main project is [contractcontact/contractcontact](https://github.com/contractcontact/contractcontact).
 
@@ -85,6 +85,15 @@ test/shared/      copied from the main repository; GitHub checks that both are e
 ```
 
 There are no runtime dependencies. TypeScript and the Node.js types are used only for development.
+
+## Tests
+
+```bash
+npm run check
+npm test
+```
+
+Every file in `test/shared/` must give the same answer as in the Rust reader. GitHub also checks that those files equal the ones in the main repository.
 
 ## Roadmap
 
